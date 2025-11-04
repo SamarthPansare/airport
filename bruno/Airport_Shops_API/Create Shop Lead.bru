@@ -1,0 +1,88 @@
+meta {
+  name: Create Shop Lead
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{base_url}}/api/resource/Shop Lead
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "full_name": "Ravi Kumar",
+    "email": "ravi.kumar@example.com",
+    "phone": "+91-9876543210",
+    "company_name": "Kumar Sweets & Snacks",
+    "interested_shop": "AS-101",
+    "message": "Interested in opening a traditional sweet shop at the airport.",
+    "status": "New"
+  }
+}
+
+docs {
+  # Create Shop Lead
+
+  Uses Frappe's default REST API to create a new shop lead inquiry.
+
+  ## Authentication
+
+  **Not Required**: Guest access enabled for public lead generation.
+
+  ## Request Body
+
+  Send JSON object with shop lead fields directly:
+  - `full_name` (required): Full name of the inquirer
+  - `email` (required): Email address (must be valid email format)
+  - `phone` (optional): Phone number (e.g., +91-9876543210)
+  - `company_name` (optional): Company or business name
+  - `interested_shop` (optional): Link to Shop (e.g., AS-101)
+  - `message` (optional): Inquiry message or additional details
+  - `status` (optional): Lead status - New, Contacted, Converted, Rejected (default: New)
+
+  ## Response (Success)
+
+  ```json
+  {
+    "data": {
+      "name": "LEAD-2025-00180",
+      "full_name": "Ravi Kumar",
+      "email": "ravi.kumar@example.com",
+      "phone": "+91-9876543210",
+      "company_name": "Kumar Sweets & Snacks",
+      "interested_shop": "AS-101",
+      "status": "New",
+      "creation": "2025-01-15 14:30:00"
+    }
+  }
+  ```
+
+  ## Response (Validation Error)
+
+  ```json
+  {
+    "exception": "ValidationError",
+    "_server_messages": "[\"Email is required\"]"
+  }
+  ```
+
+  ## Notes
+
+  - Uses Frappe's built-in document creation API
+  - No custom API endpoint needed
+  - Guest access enabled via DocType permissions
+  - All validations from DocType applied automatically
+  - Perfect for public web forms and lead generation
+  - Auto-commits to database after successful creation
+
+  ## Use Case
+
+  This endpoint can be called from:
+  - Public web forms on the /shop-lead page
+  - Shop detail pages for "Express Interest" forms
+  - Marketing landing pages
+  - Third-party lead generation systems
+  - Mobile applications
+}

@@ -1,0 +1,69 @@
+meta {
+  name: Get All Shops
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/resource/Shop
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: token {{api_key}}:{{api_secret}}
+}
+
+params:query {
+  fields: ["*"]
+  limit_page_length: 100
+}
+
+docs {
+  # Get All Shops
+
+  Uses Frappe's default REST API to retrieve all shops.
+
+  ## Parameters
+
+  - `fields` (optional): JSON array of field names to return
+    - Default: `["*"]` (all fields)
+    - Example: `["name", "shop_number", "shop_name", "status"]`
+
+  - `filters` (optional): JSON array for filtering
+    - Example: `[["status", "=", "Available"]]`
+    - Example: `[["shop_type", "=", "Stall"], ["status", "=", "Available"]]`
+
+  - `limit_page_length` (optional): Number of records to return
+    - Default: 20
+    - Example: `100`
+
+  - `order_by` (optional): Sort field and direction
+    - Example: `shop_number asc`
+    - Example: `monthly_rent desc`
+
+  ## Response
+
+  ```json
+  {
+    "data": [
+      {
+        "name": "AS-101",
+        "shop_number": "AS-101",
+        "shop_name": "Ice Cream Delight",
+        "status": "Available",
+        "shop_type": "Stall",
+        "area": 32.5,
+        "monthly_rent": 52000.0,
+        "shop_location": "CCU Domestic Terminal Gate Area"
+      }
+    ]
+  }
+  ```
+
+  ## Notes
+
+  - This uses Frappe's built-in REST API for DocTypes
+  - Requires authentication via API key/secret
+  - No custom API methods required
+}

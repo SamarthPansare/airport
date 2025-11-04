@@ -1,0 +1,67 @@
+meta {
+  name: Get Available Shops
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{base_url}}/api/resource/Shop
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: token {{api_key}}:{{api_secret}}
+}
+
+params:query {
+  filters: [["status", "=", "Available"]]
+  fields: ["*"]
+  limit_page_length: 100
+  order_by: shop_number asc
+}
+
+docs {
+  # Get Available Shops
+
+  Uses Frappe's default REST API with filters to get only available shops.
+
+  ## Parameters
+
+  - `filters` (required): JSON array for filtering
+    - Current: `[["status", "=", "Available"]]`
+    - Add more: `[["status", "=", "Available"], ["shop_type", "=", "Normal"]]`
+    - By location: `[["status", "=", "Available"], ["shop_location", "=", "CCU Domestic Terminal Gate Area"]]`
+
+  - `fields` (optional): JSON array of field names
+    - Default: `["*"]`
+
+  - `order_by` (optional): Sort order
+    - By number: `shop_number asc`
+    - By rent: `monthly_rent asc`
+    - By area: `area desc`
+
+  ## Response
+
+  ```json
+  {
+    "data": [
+      {
+        "name": "AS-101",
+        "shop_number": "AS-101",
+        "shop_name": "Ice Cream Delight",
+        "status": "Available",
+        "area": 32.5,
+        "monthly_rent": 52000.0,
+        "shop_location": "CCU Domestic Terminal Gate Area"
+      }
+    ]
+  }
+  ```
+
+  ## Notes
+
+  - Uses Frappe's built-in filtering system
+  - No custom API endpoint needed
+  - Requires authentication via API key/secret
+}

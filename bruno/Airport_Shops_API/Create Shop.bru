@@ -1,0 +1,115 @@
+meta {
+  name: Create Shop
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base_url}}/api/resource/Shop
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: token {{api_key}}:{{api_secret}}
+}
+
+body:json {
+  {
+    "shop_number": "AS-999",
+    "shop_name": "New Coffee Shop",
+    "shop_type": "Stall",
+    "shop_location": "CCU Domestic Terminal Gate Area",
+    "area": 120.0,
+    "monthly_rent": 75000.0,
+    "status": "Available"
+  }
+}
+
+docs {
+  # Create Shop
+
+  Uses Frappe's default REST API to create a new shop.
+
+  ## Authentication
+
+  **Required**: This endpoint requires authentication.
+
+  Add the following header:
+  ```
+  Authorization: token <api_key>:<api_secret>
+  ```
+
+  To generate API credentials:
+  1. Login to Frappe desk: http://airport.local:8005
+  2. Username: `Administrator`
+  3. Password: `Walnut@12345`
+  4. Go to User menu → "My Settings" → "API Access"
+  5. Click "Generate Keys"
+  6. Copy API Key and API Secret to environment variables
+
+  ## Request Body
+
+  Send JSON object with shop fields directly:
+  - `shop_number` (required): Unique shop identifier (e.g., AS-999)
+  - `shop_name` (required): Name of the shop
+  - `shop_type` (required): Type - Stall, Walk-through, or Normal
+  - `shop_location` (required): Link to Shop Location (e.g., "CCU Domestic Terminal Gate Area")
+  - `area` (required): Area in square meters (must be > 0)
+  - `monthly_rent` (optional): Monthly rent in INR (must be > 0). If not provided, uses default rent amount from Airport Shop Settings
+  - `status` (optional): Shop status - Available or Occupied (default: Available)
+
+  ## Example: Create Shop with Custom Rent
+
+  Include `monthly_rent` in the request to set a custom rent amount (as shown in the request body above).
+
+  ## Example: Create Shop with Default Rent
+
+  Omit `monthly_rent` to use the default from Airport Shop Settings:
+  ```json
+  {
+    "shop_number": "AS-888",
+    "shop_name": "Small Stall",
+    "shop_type": "Stall",
+    "shop_location": "CCU Domestic Terminal Gate Area",
+    "area": 50.0,
+    "status": "Available"
+  }
+  ```
+  The system will automatically set `monthly_rent` to the default value (₹1,000).
+
+  ## Response (Success)
+
+  ```json
+  {
+    "data": {
+      "name": "AS-999",
+      "shop_number": "AS-999",
+      "shop_name": "New Coffee Shop",
+      "shop_type": "Stall",
+      "status": "Available",
+      "area": 120.0,
+      "monthly_rent": 75000.0,
+      "shop_location": "CCU Domestic Terminal Gate Area"
+    }
+  }
+  ```
+
+  ## Response (Validation Error)
+
+  ```json
+  {
+    "exception": "ValidationError",
+    "_server_messages": "[\"Shop number AS-999 already exists\"]"
+  }
+  ```
+
+  ## Notes
+
+  - Uses Frappe's built-in document creation API
+  - No custom API endpoint needed
+  - All validations from DocType are applied automatically
+  - Document permissions checked automatically
+  - Auto-commits to database after successful creation
+  - If `monthly_rent` is omitted, the system automatically uses the Default Rent Amount from Airport Shop Settings (currently ₹1,000)
+}

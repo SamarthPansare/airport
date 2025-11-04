@@ -1,0 +1,65 @@
+meta {
+  name: Get Shop Details
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{base_url}}/api/resource/Shop/AS-101
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: token {{api_key}}:{{api_secret}}
+}
+
+docs {
+  # Get Shop Details
+
+  Uses Frappe's default REST API to get a specific shop by name.
+
+  ## URL Format
+
+  `GET /api/resource/Shop/{shop_name}`
+
+  - Replace `AS-101` with any shop name
+  - Examples: `AS-102`, `AS-103`, etc.
+
+  ## Response (Success)
+
+  ```json
+  {
+    "data": {
+      "name": "AS-101",
+      "shop_number": "AS-101",
+      "shop_name": "Ice Cream Delight",
+      "status": "Available",
+      "shop_type": "Stall",
+      "shop_location": "CCU Domestic Terminal Gate Area",
+      "area": 32.5,
+      "monthly_rent": 52000.0,
+      "tenant": null,
+      "creation": "2025-01-15 10:30:00",
+      "modified": "2025-01-15 10:30:00",
+      "owner": "Administrator"
+    }
+  }
+  ```
+
+  ## Response (Not Found)
+
+  ```json
+  {
+    "exception": "DoesNotExistError",
+    "_server_messages": "[\"Shop AS-999 not found\"]"
+  }
+  ```
+
+  ## Notes
+
+  - Uses Frappe's built-in document retrieval
+  - No custom API endpoint needed
+  - Requires authentication via API key/secret
+  - Returns complete document with all fields
+}
