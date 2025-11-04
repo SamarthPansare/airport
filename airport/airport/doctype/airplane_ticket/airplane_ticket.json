@@ -27,7 +27,8 @@
   "column_break_abkv",
   "duration",
   "section_break_wela",
-  "amended_from"
+  "amended_from",
+  "gate_number"
  ],
  "fields": [
   {
@@ -162,13 +163,20 @@
   {
    "fieldname": "column_break_abkv",
    "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "flight.gate_number",
+   "fieldname": "gate_number",
+   "fieldtype": "Data",
+   "label": "Gate Number",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-10-13 17:54:28.534650",
+ "modified": "2025-11-03 20:46:04.827874",
  "modified_by": "Administrator",
  "module": "Airport",
  "name": "Airplane Ticket",

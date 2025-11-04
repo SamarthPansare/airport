@@ -25,7 +25,11 @@
   "section_break_nfje",
   "amended_from",
   "route",
-  "is_published"
+  "is_published",
+  "crew_section",
+  "crew_assignments",
+  "gate_section",
+  "gate_number"
  ],
  "fields": [
   {
@@ -139,6 +143,27 @@
    "fieldname": "is_published",
    "fieldtype": "Check",
    "label": "Is Published?"
+  },
+  {
+   "fieldname": "crew_section",
+   "fieldtype": "Section Break",
+   "label": "Crew Details"
+  },
+  {
+   "fieldname": "crew_assignments",
+   "fieldtype": "Table",
+   "label": "Crew Assignments",
+   "options": "Crew Member"
+  },
+  {
+   "fieldname": "gate_section",
+   "fieldtype": "Section Break",
+   "label": "Gate Information"
+  },
+  {
+   "fieldname": "gate_number",
+   "fieldtype": "Data",
+   "label": "Gate Number"
   }
  ],
  "grid_page_length": 50,
@@ -152,7 +177,7 @@
    "link_fieldname": "flight"
   }
  ],
- "modified": "2025-10-14 09:17:34.199765",
+ "modified": "2025-11-03 20:46:04.341439",
  "modified_by": "Administrator",
  "module": "Airport",
  "name": "Airplane Flight",
