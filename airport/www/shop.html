@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} - Shop Details</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/picnic">
+    <style>
+    body {
+        background: #f5f7fa;
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    .shop-detail-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    .detail-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        overflow: hidden;
+        margin-bottom: 2rem;
+    }
+    .detail-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 2rem;
+        position: relative;
+    }
+    .detail-title {
+        font-size: 2.2em;
+        margin: 0 0 0.5rem 0;
+        font-weight: 600;
+    }
+    .detail-subtitle {
+        font-size: 1.1em;
+        opacity: 0.9;
+        font-family: monospace;
+    }
+    .status-badge-large {
+        position: absolute;
+        top: 2rem;
+        right: 2rem;
+        padding: 0.6rem 1.5rem;
+        border-radius: 25px;
+        font-size: 0.9em;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    .badge-available-large {
+        background: #10b981;
+        color: white;
+    }
+    .badge-occupied-large {
+        background: #ef4444;
+        color: white;
+    }
+    .detail-section {
+        padding: 2rem;
+        border-bottom: 1px solid #e5e7eb;
+    }
+    .detail-section:last-child {
+        border-bottom: none;
+    }
+    .detail-section h3 {
+        color: #667eea;
+        margin: 0 0 1.5rem 0;
+        font-size: 1.3em;
+        font-weight: 600;
+    }
+    .detail-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+    }
+    .detail-item {
+        padding: 1rem;
+        background: #f9fafb;
+        border-radius: 8px;
+        border-left: 3px solid #667eea;
+    }
+    .detail-item-label {
+        color: #6b7280;
+        font-size: 0.9em;
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+    }
+    .detail-item-value {
+        color: #1f2937;
+        font-size: 1.1em;
+        font-weight: 600;
+    }
+    .tenant-section {
+        background: #fef3c7;
+        border-left: 4px solid #f59e0b;
+    }
+    .tenant-section h3 {
+        color: #d97706;
+    }
+    .action-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin: 2rem 0;
+        flex-wrap: wrap;
+    }
+    .btn-back {
+        padding: 0.8rem 1.5rem;
+        background: white;
+        color: #6b7280;
+        border: 2px solid #e5e7eb;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    .btn-back:hover {
+        background: #f3f4f6;
+        border-color: #9ca3af;
+    }
+    .btn-inquire {
+        padding: 0.8rem 2rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    .btn-inquire:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
+    }
+    .cta-card {
+        text-align: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 2rem;
+        border-radius: 12px;
+        margin-top: 2rem;
+    }
+    .cta-card h3 {
+        color: white;
+        margin: 0 0 1rem 0;
+    }
+    .cta-card p {
+        margin-bottom: 1.5rem;
+    }
+    </style>
+</head>
+<body>
+    <div class="shop-detail-container">
+        <div class="action-buttons" style="justify-content: flex-start;">
+            <a href="/shops" class="btn-back">← Back to All Shops</a>
+        </div>
+
+        <div class="detail-card">
+            <div class="detail-header">
+                <span class="status-badge-large {% if shop.status == 'Available' %}badge-available-large{% else %}badge-occupied-large{% endif %}">
+                    {{ shop.status }}
+                </span>
+                <h1 class="detail-title">{{ shop.shop_name or shop.shop_number }}</h1>
+                <p class="detail-subtitle">{{ shop.shop_number }}</p>
+            </div>
+
+            <div class="detail-section">
+                <h3>Shop Information</h3>
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <div class="detail-item-label">Shop Number</div>
+                        <div class="detail-item-value">{{ shop.shop_number }}</div>
+                    </div>
+                    {% if shop.shop_name %}
+                    <div class="detail-item">
+                        <div class="detail-item-label">Shop Name</div>
+                        <div class="detail-item-value">{{ shop.shop_name }}</div>
+                    </div>
+                    {% endif %}
+                    {% if shop.shop_type %}
+                    <div class="detail-item">
+                        <div class="detail-item-label">Shop Type</div>
+                        <div class="detail-item-value">{{ shop.shop_type }}</div>
+                    </div>
+                    {% endif %}
+                    <div class="detail-item">
+                        <div class="detail-item-label">Area</div>
+                        <div class="detail-item-value">{{ shop.area }} sqm</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-label">Location</div>
+                        <div class="detail-item-value">{{ shop.shop_location }}</div>
+                    </div>
+                </div>
+            </div>
+
+            {% if shop.status == "Occupied" and tenant %}
+            <div class="detail-section tenant-section">
+                <h3>Current Tenant</h3>
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <div class="detail-item-label">Tenant Name</div>
+                        <div class="detail-item-value">{{ tenant.tenant_name }}</div>
+                    </div>
+                    {% if tenant.company_name %}
+                    <div class="detail-item">
+                        <div class="detail-item-label">Company</div>
+                        <div class="detail-item-value">{{ tenant.company_name }}</div>
+                    </div>
+                    {% endif %}
+                    {% if tenant.contact_person %}
+                    <div class="detail-item">
+                        <div class="detail-item-label">Contact Person</div>
+                        <div class="detail-item-value">{{ tenant.contact_person }}</div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            {% if contract %}
+            <div class="detail-section">
+                <h3>Contract Details</h3>
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <div class="detail-item-label">Monthly Rent</div>
+                        <div class="detail-item-value">₹{{ "{:,.2f}".format(contract.rent_amount) }}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-label">Contract Start</div>
+                        <div class="detail-item-value">{{ contract.start_date }}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-label">Contract End</div>
+                        <div class="detail-item-value">{{ contract.end_date }}</div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            {% endif %}
+        </div>
+
+        {% if shop.status == "Available" %}
+        <div class="cta-card">
+            <h3>Interested in Leasing This Shop?</h3>
+            <p>Submit your details and we'll get back to you shortly.</p>
+            <a href="/shop-lead?shop={{ shop.name }}" class="btn-back" style="background: white; color: #667eea; border-color: white;">
+                Express Interest →
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
