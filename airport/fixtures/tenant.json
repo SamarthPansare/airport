@@ -1,0 +1,122 @@
+[
+ {
+  "address": "Anand, Gujarat",
+  "company_name": "Gujarat Cooperative Milk Marketing Federation",
+  "contact_person": "Ramesh Patel",
+  "docstatus": 0,
+  "doctype": "Tenant",
+  "email": "ramesh@amul.coop",
+  "modified": "2025-11-04 13:09:28.791770",
+  "name": "Amul Ice Cream Parlour",
+  "phone_number": "+91-9825671234",
+  "tenant_name": "Amul Ice Cream Parlour"
+ },
+ {
+  "address": "Navi Mumbai, Maharashtra",
+  "company_name": "Reliance Retail Ltd.",
+  "contact_person": "Suresh Ambani",
+  "docstatus": 0,
+  "doctype": "Tenant",
+  "email": "suresh@reliancedigital.in",
+  "modified": "2025-11-04 13:09:28.794095",
+  "name": "Reliance Digital Express",
+  "phone_number": "+91-9876512340",
+  "tenant_name": "Reliance Digital Express"
+ },
+ {
+  "address": "Mumbai, Maharashtra",
+  "company_name": "Future Retail Limited",
+  "contact_person": "Kavita Biyani",
+  "docstatus": 0,
+  "doctype": "Tenant",
+  "email": "kavita@bigbazaar.com",
+  "modified": "2025-11-04 13:09:28.805734",
+  "name": "Big Bazaar General Store",
+  "phone_number": "+91-9823456712",
+  "tenant_name": "Big Bazaar General Store"
+ },
+ {
+  "address": "Hosur, Tamil Nadu",
+  "company_name": "Titan Company Limited",
+  "contact_person": "Naresh Kumar",
+  "docstatus": 0,
+  "doctype": "Tenant",
+  "email": "naresh@titaneyeplus.in",
+  "modified": "2025-11-04 13:09:28.808030",
+  "name": "Titan Eye Plus",
+  "phone_number": "+91-9945678123",
+  "tenant_name": "Titan Eye Plus"
+ },
+ {
+  "address": "Kolkata, West Bengal",
+  "company_name": "Vedant Fashions Ltd.",
+  "contact_person": "Ravi Modi",
+  "docstatus": 0,
+  "doctype": "Tenant",
+  "email": "ravi@manyavar.com",
+  "modified": "2025-11-04 13:09:28.812875",
+  "name": "Manyavar Ethnic Wear",
+  "phone_number": "+91-9834512678",
+  "tenant_name": "Manyavar Ethnic Wear"
+ },
+ {
+  "address": "Haridwar, Uttarakhand",
+  "company_name": "Patanjali Ayurved Limited",
+  "contact_person": "Balkrishna Acharya",
+  "docstatus": 0,
+  "doctype": "Tenant",
+  "email": "balkrishna@patanjali.com",
+  "modified": "2025-11-04 13:09:28.815345",
+  "name": "Patanjali Ayurved Store",
+  "phone_number": "+91-9856712345",
+  "tenant_name": "Patanjali Ayurved Store"
+ },
+ {
+  "address": "Bengaluru, Karnataka",
+  "company_name": "Bata India Limited",
+  "contact_person": "Ashish Bata",
+  "docstatus": 0,
+  "doctype": "Tenant",
+  "email": "samarth.pansare@walnutedu.in",
+  "modified": "2025-11-04 16:14:21.959445",
+  "name": "Bata Shoe Shop",
+  "phone_number": "+91-9823467890",
+  "tenant_name": "Bata Shoe Shop"
+ },
+ {
+  "address": "Bengaluru, Karnataka",
+  "company_name": "Aditya Birla Fashion Retail Ltd.",
+  "contact_person": "Mohan Birla",
+  "docstatus": 0,
+  "doctype": "Tenant",
+  "email": "mohan@peterengland.com",
+  "modified": "2025-11-04 13:09:28.810389",
+  "name": "Peter England Store",
+  "phone_number": "+91-9867891234",
+  "tenant_name": "Peter England Store"
+ },
+ {
+  "address": "Mumbai, Maharashtra",
+  "company_name": "Westlife Development Limited",
+  "contact_person": "Amit Jatia",
+  "docstatus": 0,
+  "doctype": "Tenant",
+  "email": "amit@mcdonalds.in",
+  "modified": "2025-11-04 13:09:28.820968",
+  "name": "McDonald's India",
+  "phone_number": "+91-9812345678",
+  "tenant_name": "McDonald's India"
+ },
+ {
+  "address": "New Delhi",
+  "company_name": "Fabindia Overseas Pvt Ltd.",
+  "contact_person": "Sunil Chainani",
+  "docstatus": 0,
+  "doctype": "Tenant",
+  "email": "sunil@fabindia.com",
+  "modified": "2025-11-04 13:09:28.823657",
+  "name": "FabIndia Handicrafts",
+  "phone_number": "+91-9867123456",
+  "tenant_name": "FabIndia Handicrafts"
+ }
+]
