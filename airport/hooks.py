@@ -143,23 +143,11 @@ app_license = "apache-2.0"
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"airport.tasks.all"
-# 	],
-# 	"daily": [
-# 		"airport.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"airport.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"airport.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"airport.tasks.monthly"
-# 	],
-# }
+scheduler_events = {
+	"monthly": [
+		"airport.airport_shops.tasks.send_monthly_rent_reminders"
+	],
+}
 
 # Testing
 # -------
@@ -245,3 +233,8 @@ app_license = "apache-2.0"
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
 
+fixtures = [
+	{
+		"dt": "Tenant"
+	}
+]
